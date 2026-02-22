@@ -1,6 +1,6 @@
 
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Target } from "lucide-react"
 
 export function Contact() {
     return (
@@ -27,9 +27,9 @@ export function Contact() {
                         <p className="text-sm text-muted-foreground font-mono">SOCIALS</p>
                         <div className="flex flex-wrap gap-x-6 gap-y-3">
                             {[
-                                { label: "GITHUB", href: "https://github.com/parvmodi7" },
-                                { label: "LINKEDIN", href: "https://linkedin.com/in/parvmodi" },
-                                { label: "PORTFOLIO", href: "#" },
+                                { label: "GITHUB", href: "https://github.com/parvmodi7",Target:"_blank" },
+                                { label: "LINKEDIN", href: "https://linkedin.com/in/parvmodi7",Target:"_blank" },
+                                { label: "PORTFOLIO", href: "#",Target:"_blank" },
                             ].map((social) => (
                                 <Link href={social.href} key={social.label} className="font-bold flex items-center gap-1 hover:text-primary transition-colors">
                                     {social.label} <ArrowUpRight className="w-4 h-4" />

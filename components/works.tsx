@@ -4,36 +4,36 @@ import { ArrowRight } from "lucide-react"
 
 const projects = [
     {
-        title: "AI-POWERED RESUME ANALYZER",
-        category: "Full-Stack Web App",
+        title: "ALMA SMARTMINDS Ed-Tech Platform",
+        category: "Ed-Tech Platform",
         year: "2026",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
-        tags: ["React", "TypeScript", "Vite", "Zustand", "Tailwind CSS"],
-        href: "https://github.com/Garvis123",
+        image: "/images/Alma.png",
+        tags: ["React", "TypeScript", "Vite", "Google API", "Tailwind CSS"],
+        href: "https://edu-tech-lime.vercel.app/",
     },
     {
         title: "MECHVISTAS",
         category: "Petrol Pump Management System",
         year: "2025",
-        image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2670&auto=format&fit=crop",
+        image: "/images/mechvi.png",
         tags: ["Node.js", "Express.js", "MongoDB", "EJS", "MVC"],
-        href: "https://github.com/Garvis123",
+        href: "https://mechvistas-1.onrender.com/",
     },
     {
         title: "LIBRARY MANAGEMENT SYSTEM",
         category: "Full-Stack MERN App",
         year: "2025",
-        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop",
+        image: "/images/lib.png",
         tags: ["React", "Node.js", "MongoDB", "Tailwind CSS", "JWT Auth"],
-        href: "https://github.com/Garvis123",
+        href: "https://library-management-8ct6.vercel.app/",
     },
     {
         title: "MEDIMIND",
         category: "AI-Powered Healthcare Platform",
         year: "2024",
         image: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=2670&auto=format&fit=crop",
-        tags: ["React", "Node.js", "WebSockets", "WebRTC", "AI/ML"],
-        href: "https://github.com/Garvis123",
+        tags: ["React", "Node.js", "MongoDB", "Vite", "Tailwind CSS", "WebSockets", "WebRTC", "AI/ML", "Google Gemini API"],
+        href: "https://github.com/parvmodi7/Medimind",
     },
 ]
 

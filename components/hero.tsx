@@ -51,7 +51,7 @@ export function Hero() {
                                 <Github className="h-6 w-6" />
                                 <span className="sr-only">GitHub</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/parv-modi-b7b8422a5/" target="_blank" className="hover:text-foreground transition-colors">
+                            <a href="https://www.linkedin.com/in/parvmodi7" target="_blank" className="hover:text-foreground transition-colors">
                                 <Linkedin className="h-6 w-6" />
                                 <span className="sr-only">LinkedIn</span>
                             </a>
