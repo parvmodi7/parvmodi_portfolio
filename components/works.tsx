@@ -1,6 +1,7 @@
 
 import { ProjectCard } from "@/components/project-card"
 import { ArrowRight } from "lucide-react"
+import { ScrollReveal } from "@/components/scroll-reveal"
 
 const projects = [
     {
@@ -41,14 +42,18 @@ export function Works() {
     return (
         <section id="work" className="border-b py-12 md:py-24 ">
             <div className="container mx-auto px-4 md:px-6">
-                <div className="flex items-center justify-between mb-12">
-                    <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">WORKS</h2>
-                    <ArrowRight className="w-8 h-8 md:w-12 md:h-12 text-muted-foreground" />
-                </div>
+                <ScrollReveal animation="fade-right">
+                    <div className="flex items-center justify-between mb-12">
+                        <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">WORKS</h2>
+                        <ArrowRight className="w-8 h-8 md:w-12 md:h-12 text-muted-foreground" />
+                    </div>
+                </ScrollReveal>
 
                 <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-                    {projects.map((project) => (
-                        <ProjectCard key={project.title} {...project} />
+                    {projects.map((project, index) => (
+                        <ScrollReveal key={project.title} delay={0.1 + (index % 2) * 0.1} className={index % 2 === 1 ? "md:mt-16" : ""}>
+                            <ProjectCard {...project} />
+                        </ScrollReveal>
                     ))}
                 </div>
             </div>
