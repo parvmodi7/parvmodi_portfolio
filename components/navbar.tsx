@@ -18,47 +18,49 @@ const navItems = [
 
 export function Navbar() {
     return (
-        <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
             <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-                <Link href="/" className="font-bold text-xl tracking-tighter">
+                <Link href="/" className="font-bold text-xl tracking-tighter hover:text-primary transition-colors duration-300">
                     PARV MODI
                 </Link>
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-6">
+                <nav className="hidden md:flex items-center gap-1">
                     {navItems.map((item) => (
                         <Link
                             key={item.href}
                             href={item.href}
-                            className="text-sm font-medium hover:text-primary transition-colors"
+                            className="text-sm font-medium px-4 py-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all duration-300"
                         >
                             {item.label}
                         </Link>
                     ))}
-                    <ThemeToggle />
+                    <div className="ml-2">
+                        <ThemeToggle />
+                    </div>
                 </nav>
 
                 {/* Mobile Nav */}
-                <div className="flex items-center gap-4 md:hidden">
+                <div className="flex items-center gap-2 md:hidden">
                     <ThemeToggle />
                     <Sheet>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <Menu className="h-6 w-6" />
+                            <Button variant="ghost" size="icon" className="rounded-full">
+                                <Menu className="h-5 w-5" />
                                 <span className="sr-only">Toggle navigation menu</span>
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right">
+                        <SheetContent side="right" className="w-[280px]">
                             <VisuallyHidden>
                                 <SheetTitle>Menu</SheetTitle>
                                 <SheetDescription>Navigation</SheetDescription>
                             </VisuallyHidden>
-                            <div className="grid gap-6 py-6">
+                            <div className="grid gap-2 py-6">
                                 {navItems.map((item) => (
                                     <Link
                                         key={item.href}
                                         href={item.href}
-                                        className="text-lg font-semibold hover:text-primary transition-colors"
+                                        className="text-lg font-semibold px-4 py-3 rounded-lg hover:bg-muted/50 hover:text-primary transition-all duration-300"
                                     >
                                         {item.label}
                                     </Link>

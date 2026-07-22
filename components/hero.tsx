@@ -1,122 +1,180 @@
+"use client"
+
+import { useState, useCallback } from "react"
 import { ArrowRight, Github, Linkedin, Mail, Download } from "lucide-react"
 import { DecryptedText } from "./decrypted-text"
+import { motion } from "framer-motion"
 
 export function Hero() {
+    const [isFlipped, setIsFlipped] = useState(false)
+
+    const handleTap = useCallback(() => {
+        setIsFlipped((prev) => !prev)
+    }, [])
+
     return (
         <section className="min-h-[90vh] flex items-center justify-center bg-background relative overflow-hidden">
-            {/* Background Elements */}
+            {/* Refined gradient background */}
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-background to-background -z-10" />
+            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-primary/[0.03] via-transparent to-transparent -z-10" />
+
+            {/* Subtle grid pattern */}
+            <div className="absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.15] -z-10" />
 
             <div className="container px-4 md:px-6 mx-auto">
                 <div className="grid lg:grid-cols-2 gap-12 lg:gap-0 items-center">
 
-                    <div className="flex flex-col space-y-8 lg:order-1 order-2 lg:pr-16 lg:border-r lg:border-black/10 dark:lg:border-white/10">
-                        <div className="space-y-4">
-                            <div className="flex items-center gap-2">
-                                {/* <span className="relative flex h-3 w-3">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                    <div className="flex flex-col space-y-8 lg:order-1 order-2 lg:pr-16 lg:border-r lg:border-border/50">
+                        <div className="space-y-5">
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.1 }}
+                                className="flex items-center gap-2"
+                            >
+                                <span className="relative flex h-2.5 w-2.5">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
                                 </span>
-                                <span className="text-sm font-medium tracking-wider text-muted-foreground uppercase">
+                                <span className="text-xs font-mono tracking-wider text-muted-foreground uppercase">
                                     Available for work
-                                </span> */}
-                            </div>
+                                </span>
+                            </motion.div>
 
-                            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-[1.1]">
+                            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-[1.05]">
                                 <DecryptedText text="PARV" /> <br className="hidden md:block" /> <DecryptedText text="MODI" />
                             </h1>
 
-                            <p className="text-xl text-muted-foreground max-w-[600px] leading-relaxed">
-                                Just a potato writing code.
-                            </p>
+                            <motion.p
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.6, delay: 0.5 }}
+                                className="text-lg md:text-xl text-muted-foreground max-w-[600px] leading-relaxed"
+                            >
+                                Full-Stack Developer crafting scalable web applications with clean architecture and modern tech.
+                            </motion.p>
                         </div>
 
-                        <div className="flex flex-wrap gap-4">
-                            {/* <button className="relative inline-flex items-center justify-center h-12 px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
-                                <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-background transition-transform duration-500 ease-in-out group-hover:translate-y-[10%]"></span>
-                                <span className="relative z-10 flex items-center group-hover:text-foreground transition-colors duration-500">
-                                    View Projects
-                                    <ArrowRight className="ml-2 h-4 w-4" />
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.7 }}
+                            className="flex flex-wrap gap-4"
+                        >
+                            <a
+                                href="/resume.pdf"
+                                download="Parv_Modi_Resume.pdf"
+                                className="relative inline-flex items-center justify-center h-12 px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                            >
+                                <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary-foreground/10 transition-transform duration-500 ease-in-out group-hover:translate-y-[10%]"></span>
+                                <span className="relative z-10 flex items-center gap-2">
+                                    <Download className="h-4 w-4" />
+                                    Resume
                                 </span>
-                            </button> */}
+                            </a>
 
-                      <a 
-  href="/resume.pdf" 
-  download="Parv_Modi_Resume.pdf" 
-  className="relative inline-flex items-center justify-center h-12 px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
->
-    
-    <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-background transition-transform duration-500 ease-in-out group-hover:translate-y-[10%]"></span>
-    
-    <span className="relative z-10 flex items-center group-hover:text-foreground transition-colors duration-500">
-        <Download className="mr-2 h-4 w-4" />
-        Resume
-    </span>
-</a>
+                            <a
+                                href="#contact"
+                                className="relative inline-flex items-center justify-center h-12 px-8 rounded-full border border-border bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary/50 text-foreground hover:shadow-lg hover:shadow-primary/5"
+                            >
+                                <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary/10 transition-transform duration-700 ease-in-out group-hover:translate-y-[10%]"></span>
+                                <span className="relative z-10 flex items-center gap-2">
+                                    Contact Me
+                                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                                </span>
+                            </a>
+                        </motion.div>
 
-                       <button className="relative inline-flex items-center justify-center h-12 px-8 rounded-full border border-input bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary text-foreground">
-    
-    <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary transition-transform duration-700 ease-in-out group-hover:translate-y-[10%]"></span>
-    
-    <span className="relative z-10 flex items-center group-hover:text-primary-foreground transition-colors duration-500">
-        Contact Me
-    </span>
-</button>
-  
-                        </div>
-
-                        <div className="flex items-center gap-6 text-muted-foreground">
-                            <a href="https://github.com/parvmodi7" target="_blank" className="hover:text-foreground transition-colors">
-                                <Github className="h-6 w-6" />
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.9 }}
+                            className="flex items-center gap-5 text-muted-foreground"
+                        >
+                            <a href="https://github.com/parvmodi7" target="_blank" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
+                                <Github className="h-5 w-5" />
                                 <span className="sr-only">GitHub</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/parvmodi7" target="_blank" className="hover:text-foreground transition-colors">
-                                <Linkedin className="h-6 w-6" />
+                            <a href="https://www.linkedin.com/in/parvmodi7" target="_blank" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
+                                <Linkedin className="h-5 w-5" />
                                 <span className="sr-only">LinkedIn</span>
                             </a>
-                            <a href="parvmodi11@gmail.com" target="_blank" className="hover:text-foreground transition-colors">
-                                <Mail className="h-6 w-6" />
+                            <a href="mailto:parvmodi11@gmail.com" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
+                                <Mail className="h-5 w-5" />
                                 <span className="sr-only">Email</span>
-                            </a>    
-                        </div>
+                            </a>
+                        </motion.div>
                     </div>
 
                     {/* Image Section */}
-                    <div className="lg:order-2 order-1 flex justify-center lg:justify-end relative lg:pl-16">
-                        {/* Abstract Shape Behind */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-primary/10  blur-3xl -z-10" />
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8, delay: 0.3 }}
+                        className="lg:order-2 order-1 flex justify-center lg:justify-end relative lg:pl-16"
+                    >
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-primary/[0.06] blur-[80px] -z-10" />
 
-                        <div className="relative w-[300px] h-[300px] md:w-[450px] md:h-[450px] group [perspective:1000px]">
-                            <div className="w-full h-full relative transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                        <div className="relative w-[300px] h-[300px] md:w-[420px] md:h-[420px] group [perspective:1000px]">
+                            {/* Flip container — hover on desktop, tap on mobile */}
+                            <div
+                                className={`w-full h-full relative transition-all duration-700 [transform-style:preserve-3d] ${
+                                    isFlipped
+                                        ? "[transform:rotateY(180deg)]"
+                                        : "group-hover:[transform:rotateY(180deg)]"
+                                }`}
+                                onClick={handleTap}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleTap() }}
+                                aria-label="Flip card to see more info"
+                            >
                                 {/* Front Side */}
-                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden]">
+                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl overflow-hidden cursor-pointer">
                                     <img
                                         src="parv.png"
                                         alt="Parv Modi"
-                                        className="w-full h-full object-cover shadow-2xl border border-border/50 bg-muted"
+                                        className="w-full h-full object-cover shadow-2xl border border-border/30"
                                     />
-                                </div>
-                                {/* Back Side */}
-                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-md [transform:rotateY(180deg)] bg-card border border-border/50 shadow-2xl flex flex-col items-center justify-center p-8 text-center text-card-foreground">
-                                    <h3 className="text-2xl md:text-3xl font-black mb-2 tracking-tight">Parv Modi</h3>
-                                    <p className="text-sm md:text-base text-muted-foreground mb-6">
-                                        Creative Full-Stack Developer turning ideas into elegant, interactive digital experiences.
-                                    </p>
-                                    <div className="flex flex-wrap justify-center gap-2">
-                                        <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full border border-primary/20">React</span>
-                                        <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full border border-primary/20">Next.js</span>
-                                        <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full border border-primary/20">TypeScript</span>
-                                        <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full border border-primary/20">Tailwind</span>
+                                    {/* Desktop: Hover me */}
+                                    <div className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none md:flex hidden">
+                                        <span className="text-xs font-mono tracking-wider text-white/80 bg-black/40 backdrop-blur-sm px-4 py-1.5 rounded-full">
+                                            Hover me
+                                        </span>
+                                    </div>
+                                    {/* Mobile: Tap me */}
+                                    <div className="absolute inset-0 flex items-end justify-center pb-6 md:hidden pointer-events-none">
+                                        <span className={`text-xs font-mono tracking-wider text-white/80 bg-black/40 backdrop-blur-sm px-4 py-1.5 rounded-full transition-opacity duration-300 ${isFlipped ? "opacity-0" : "opacity-100"}`}>
+                                            Tap me
+                                        </span>
                                     </div>
                                 </div>
+                                {/* Back Side */}
+                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl [transform:rotateY(180deg)] bg-card border border-border/30 shadow-2xl flex flex-col items-center justify-center p-8 text-center text-card-foreground cursor-pointer">
+                                    <h3 className="text-2xl md:text-3xl font-black mb-3 tracking-tight">Parv Modi</h3>
+                                    <p className="text-sm md:text-base text-muted-foreground mb-6 leading-relaxed">
+                                        Full-Stack Developer turning ideas into elegant, interactive digital experiences.
+                                    </p>
+                                    <div className="flex flex-wrap justify-center gap-2">
+                                        {["React", "Next.js", "TypeScript", "Tailwind"].map((tag) => (
+                                            <span key={tag} className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full border border-primary/20">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    {/* Mobile: Tap back hint */}
+                                    <span className="mt-6 text-xs font-mono tracking-wider text-muted-foreground md:hidden">
+                                        Tap to flip back
+                                    </span>
+                                </div>
                             </div>
-                            {/* Floating Card Element (Optional decoration) */}
-                            <div className="absolute -bottom-1 -left-10 bg-card border text-card-foreground p-4 rounded-xl shadow-lg hidden md:block animate-in fade-in slide-in-from-bottom-10 duration-1000 z-10 transition-transform group-hover:-translate-y-2 group-hover:scale-105">
+                            {/* Floating Card */}
+                            <div className="absolute -bottom-2 -left-8 bg-card border border-border/50 text-card-foreground p-4 rounded-xl shadow-xl hidden md:block animate-in fade-in slide-in-from-bottom-10 duration-1000 z-10 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
                                 <p className="font-bold text-lg">1+ Years</p>
                                 <p className="text-sm text-muted-foreground">Experience</p>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </section>
