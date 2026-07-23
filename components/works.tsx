@@ -52,19 +52,19 @@ const projects = [
 
 export function Works() {
     return (
-        <section id="work" className="border-b py-16 md:py-28">
-            <div className="container mx-auto px-4 md:px-6">
+        <section id="work" className="border-b py-14 sm:py-16 md:py-28">
+            <div className="container mx-auto px-5 sm:px-6 md:px-8">
                 <ScrollReveal animation="fade-right">
-                    <div className="flex items-center justify-between mb-14">
+                    <div className="flex items-center justify-between mb-10 sm:mb-14">
                         <div>
                             <span className="text-xs font-mono tracking-widest text-primary/70 uppercase mb-3 block">Selected Projects</span>
-                            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">WORKS</h2>
+                            <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter">WORKS</h2>
                         </div>
                         <ArrowRight className="w-8 h-8 md:w-12 md:h-12 text-muted-foreground" />
                     </div>
                 </ScrollReveal>
 
-                <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+                <div className="grid gap-x-6 gap-y-12 sm:gap-x-8 sm:gap-y-16 md:grid-cols-2">
                     {projects.map((project, index) => (
                         <ScrollReveal key={project.title} delay={0.1 + (index % 2) * 0.15} className={index % 2 === 1 ? "md:mt-16" : ""}>
                             <ProjectCard {...project} />

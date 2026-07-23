@@ -38,12 +38,12 @@ export function ProjectCard({ title, category, year, image, tags, href, github }
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleCardClick() }}
         >
             <Card className="border-0 bg-transparent shadow-none overflow-hidden">
-                <CardHeader className="p-0 mb-4">
-                    <div className="flex items-center justify-between border-b border-border/50 pb-2 mb-2 text-xs font-mono uppercase text-muted-foreground">
+                <CardHeader className="p-0 mb-3 sm:mb-4">
+                    <div className="flex items-center justify-between border-b border-border/50 pb-2 mb-2 text-[10px] sm:text-xs font-mono uppercase text-muted-foreground">
                         <span>{category}</span>
                         <span>{year}</span>
                     </div>
-                    <CardTitle className="text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors duration-300">
+                    <CardTitle className="text-xl sm:text-2xl md:text-3xl font-bold group-hover:text-primary transition-colors duration-300">
                         {title}
                     </CardTitle>
                 </CardHeader>

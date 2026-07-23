@@ -19,19 +19,19 @@ export function Contact() {
     }
 
     return (
-        <section id="contact" className="py-20 md:py-32 relative bg-muted/10 border-t border-border/40">
+        <section id="contact" className="py-16 sm:py-20 md:py-32 relative bg-muted/10 border-t border-border/40">
             {/* Subtle background glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/[0.05] blur-[140px] rounded-full pointer-events-none -z-10" />
 
-            <div className="container mx-auto px-4 md:px-6">
+            <div className="container mx-auto px-5 sm:px-6 md:px-8">
                 
                 {/* Header */}
-                <div className="flex flex-col gap-4 mb-16 md:mb-20">
+                <div className="flex flex-col gap-4 mb-12 sm:mb-16 md:mb-20">
                     <ScrollReveal animation="fade-up">
                         <span className="text-xs font-mono text-primary uppercase tracking-widest block">| GET IN TOUCH |</span>
                     </ScrollReveal>
                     <ScrollReveal animation="fade-up" delay={0.1}>
-                        <h2 className="text-5xl sm:text-7xl md:text-9xl font-black tracking-tighter leading-none break-words text-foreground">
+                        <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-black tracking-tighter leading-none text-foreground">
                             LET&apos;S
                             <br />
                             <span className="text-gradient">CONNECT.</span>
@@ -42,13 +42,13 @@ export function Contact() {
                 <div className="grid md:grid-cols-12 gap-8 items-start">
                     {/* Left: Email CTA Card */}
                     <ScrollReveal animation="fade-right" delay={0.2} className="md:col-span-7">
-                        <div className="glass-card p-8 rounded-2xl border border-border/50 space-y-6">
+                        <div className="glass-card p-6 sm:p-8 rounded-2xl border border-border/50 space-y-5 sm:space-y-6">
                             <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">DIRECT EMAIL</p>
                             
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                                 <a
                                     href="mailto:parvmodi11@gmail.com"
-                                    className="text-xl sm:text-2xl font-bold text-foreground hover:text-primary transition-colors duration-300 break-all"
+                                    className="text-lg sm:text-xl md:text-2xl font-bold text-foreground hover:text-primary transition-colors duration-300 break-all"
                                 >
                                     parvmodi11@gmail.com
                                 </a>
@@ -76,7 +76,7 @@ export function Contact() {
 
                     {/* Right: Social Links */}
                     <ScrollReveal animation="fade-left" delay={0.3} className="md:col-span-5">
-                        <div className="glass-card p-8 rounded-2xl border border-border/50 space-y-6">
+                        <div className="glass-card p-6 sm:p-8 rounded-2xl border border-border/50 space-y-5 sm:space-y-6">
                             <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">CONNECT ONLINE</p>
                             
                             <div className="flex flex-col gap-3">
@@ -89,7 +89,7 @@ export function Contact() {
                                         key={social.label}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center justify-between p-3.5 rounded-xl border border-border/40 hover:border-primary/40 hover:bg-card transition-all duration-300 group"
+                                        className="flex items-center justify-between p-3 sm:p-3.5 rounded-xl border border-border/40 hover:border-primary/40 hover:bg-card transition-all duration-300 group"
                                     >
                                         <div>
                                             <p className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">{social.label}</p>
@@ -105,7 +105,7 @@ export function Contact() {
 
                 {/* Footer Metadata */}
                 <ScrollReveal animation="fade-up" delay={0.4}>
-                    <div className="mt-16 md:mt-24 pt-8 border-t border-border/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono uppercase">
+                    <div className="mt-12 sm:mt-16 md:mt-24 pt-6 sm:pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-xs text-muted-foreground font-mono uppercase">
                         <p>Bhopal, Madhya Pradesh, India</p>
                         <p>&copy; {new Date().getFullYear()} Parv Modi Portfolio</p>
                         <button

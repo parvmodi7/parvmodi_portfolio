@@ -50,17 +50,17 @@ export function Navbar() {
                                 <span className="sr-only">Toggle navigation menu</span>
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right" className="w-[280px]">
+                        <SheetContent side="right" className="w-[260px] sm:w-[280px]">
                             <VisuallyHidden>
                                 <SheetTitle>Menu</SheetTitle>
                                 <SheetDescription>Navigation</SheetDescription>
                             </VisuallyHidden>
-                            <div className="grid gap-2 py-6">
+                            <div className="grid gap-1 sm:gap-2 py-6">
                                 {navItems.map((item) => (
                                     <Link
                                         key={item.href}
                                         href={item.href}
-                                        className="text-lg font-semibold px-4 py-3 rounded-lg hover:bg-muted/50 hover:text-primary transition-all duration-300"
+                                        className="text-base sm:text-lg font-semibold px-4 py-2.5 sm:py-3 rounded-lg hover:bg-muted/50 hover:text-primary transition-all duration-300"
                                     >
                                         {item.label}
                                     </Link>

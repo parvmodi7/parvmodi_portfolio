@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -20,6 +20,12 @@ export const metadata: Metadata = {
   description: "Creative Full-Stack MERN Developer",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -38,9 +44,7 @@ export default function RootLayout({
         >
           <SmoothScroll>
             <AwwwardsEffects />
-            <main className="container mx-auto px-4 md:px-6">
-              {children}
-            </main>
+            {children}
           </SmoothScroll>
         </ThemeProvider>
       </body>

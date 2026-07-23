@@ -13,7 +13,7 @@ export function Hero() {
     }, [])
 
     return (
-        <section className="min-h-[90vh] flex items-center justify-center bg-background relative overflow-hidden">
+        <section className="min-h-[90vh] min-h-[svh] flex items-center justify-center bg-background relative overflow-hidden">
             {/* Refined gradient background */}
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-background to-background -z-10" />
             <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-primary/[0.03] via-transparent to-transparent -z-10" />
@@ -21,11 +21,11 @@ export function Hero() {
             {/* Subtle grid pattern */}
             <div className="absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.15] -z-10" />
 
-            <div className="container px-4 md:px-6 mx-auto">
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-0 items-center">
+            <div className="container px-5 sm:px-6 md:px-8 mx-auto">
+                <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-0 items-center">
 
-                    <div className="flex flex-col space-y-8 lg:order-1 order-2 lg:pr-16 lg:border-r lg:border-border/50">
-                        <div className="space-y-5">
+                    <div className="flex flex-col space-y-6 sm:space-y-8 lg:order-1 order-2 lg:pr-16 lg:border-r lg:border-border/50">
+                        <div className="space-y-4 sm:space-y-5">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -41,7 +41,7 @@ export function Hero() {
                                 </span>
                             </motion.div>
 
-                            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-[1.05]">
+                            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-[1.05]">
                                 <DecryptedText text="PARV" /> <br className="hidden md:block" /> <DecryptedText text="MODI" />
                             </h1>
 
@@ -49,7 +49,7 @@ export function Hero() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6, delay: 0.5 }}
-                                className="text-lg md:text-xl text-muted-foreground max-w-[600px] leading-relaxed"
+                                className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-[600px] leading-relaxed"
                             >
                                 Full-Stack Developer crafting scalable web applications with clean architecture and modern tech.
                             </motion.p>
@@ -59,12 +59,12 @@ export function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.7 }}
-                            className="flex gap-4"
+                            className="flex flex-wrap gap-3 sm:gap-4"
                         >
                             <a
                                 href="/resume.pdf"
                                 download="Parv_Modi_Resume.pdf"
-                                className="relative inline-flex items-center justify-center h-12 px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                                className="relative inline-flex items-center justify-center h-10 sm:h-12 px-6 sm:px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                             >
                                 <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary-foreground/10 transition-transform duration-500 ease-in-out group-hover:translate-y-[10%]"></span>
                                 <span className="relative z-10 flex items-center gap-2">
@@ -75,7 +75,7 @@ export function Hero() {
 
                             <a
                                 href="#contact"
-                                className="relative inline-flex items-center justify-center h-12 px-8 rounded-full border border-border bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary/50 text-foreground hover:shadow-lg hover:shadow-primary/5"
+                                className="relative inline-flex items-center justify-center h-10 sm:h-12 px-6 sm:px-8 rounded-full border border-border bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary/50 text-foreground hover:shadow-lg hover:shadow-primary/5"
                             >
                                 <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary/10 transition-transform duration-700 ease-in-out group-hover:translate-y-[10%]"></span>
                                 <span className="relative z-10 flex items-center gap-2">
@@ -89,7 +89,7 @@ export function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.9 }}
-                            className="flex items-center gap-5 text-muted-foreground"
+                            className="flex items-center gap-4 sm:gap-5 text-muted-foreground"
                         >
                             <a href="https://github.com/parvmodi7" target="_blank" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
                                 <Github className="h-5 w-5" />
@@ -115,7 +115,7 @@ export function Hero() {
                     >
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-primary/[0.06] blur-[80px] -z-10" />
 
-                        <div className="relative w-[300px] h-[300px] md:w-[420px] md:h-[420px] group [perspective:1000px]">
+                        <div className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] md:w-[420px] md:h-[420px] group [perspective:1000px]">
                             {/* Flip container — hover on desktop, tap on mobile */}
                             <div
                                 className={`w-full h-full relative transition-all duration-700 [transform-style:preserve-3d] ${
@@ -150,14 +150,14 @@ export function Hero() {
                                     </div>
                                 </div>
                                 {/* Back Side */}
-                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl [transform:rotateY(180deg)] bg-card border border-border/30 shadow-2xl flex flex-col items-center justify-center p-8 text-center text-card-foreground cursor-pointer">
-                                    <h3 className="text-2xl md:text-3xl font-black mb-3 tracking-tight">Parv Modi</h3>
-                                    <p className="text-sm md:text-base text-muted-foreground mb-6 leading-relaxed">
+                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl [transform:rotateY(180deg)] bg-card border border-border/30 shadow-2xl flex flex-col items-center justify-center p-5 sm:p-6 md:p-8 text-center text-card-foreground cursor-pointer">
+                                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black mb-2 sm:mb-3 tracking-tight">Parv Modi</h3>
+                                    <p className="text-xs sm:text-sm md:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
                                         Full-Stack Developer turning ideas into elegant, interactive digital experiences.
                                     </p>
-                                    <div className="flex flex-wrap justify-center gap-2">
+                                    <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
                                         {["React", "Next.js", "TypeScript", "Tailwind"].map((tag) => (
-                                            <span key={tag} className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full border border-primary/20">
+                                            <span key={tag} className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-primary/10 text-primary text-[10px] sm:text-xs font-medium rounded-full border border-primary/20">
                                                 {tag}
                                             </span>
                                         ))}
@@ -169,8 +169,8 @@ export function Hero() {
                                 </div>
                             </div>
                             {/* Floating Card */}
-                            <div className="absolute -bottom-2 -left-8 bg-card border border-border/50 text-card-foreground p-4 rounded-xl shadow-xl hidden md:block animate-in fade-in slide-in-from-bottom-10 duration-1000 z-10 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
-                                <p className="font-bold text-lg">1+ Years</p>
+                            <div className="absolute -bottom-2 -left-4 sm:-left-8 bg-card border border-border/50 text-card-foreground p-3 sm:p-4 rounded-xl shadow-xl hidden md:block animate-in fade-in slide-in-from-bottom-10 duration-1000 z-10 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
+                                <p className="font-bold text-base sm:text-lg">1+ Years</p>
                                 <p className="text-sm text-muted-foreground">Experience</p>
                             </div>
                         </div>

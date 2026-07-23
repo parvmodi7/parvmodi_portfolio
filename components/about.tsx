@@ -5,15 +5,15 @@ import { ScrollReveal } from "@/components/scroll-reveal"
 
 export function About() {
     return (
-        <section id="about" className="border-b border-border/40 py-16 md:py-28">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="grid gap-10 md:gap-12 lg:grid-cols-2">
+        <section id="about" className="border-b border-border/40 py-14 sm:py-16 md:py-28">
+            <div className="container mx-auto px-5 sm:px-6 md:px-8">
+                <div className="grid gap-8 sm:gap-10 md:gap-12 lg:grid-cols-2">
                     {/* Left: Title & Visual */}
                     <div className="flex flex-col justify-between">
                         <ScrollReveal animation="fade-right">
                             <div>
                                 <span className="text-xs font-mono tracking-widest text-primary/70 uppercase mb-3 block">Get to know me</span>
-                                <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8">ABOUT</h2>
+                                <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter mb-6 sm:mb-8">ABOUT</h2>
                             </div>
                         </ScrollReveal>
                         <Settings className="w-16 h-16 animate-spin-slow text-primary/20 hidden lg:block" style={{ animationDuration: "10s" }} />
@@ -22,7 +22,7 @@ export function About() {
                     {/* Right: Content */}
                     <div className="flex flex-col gap-6 lg:max-w-2xl">
                         <ScrollReveal animation="fade-up" delay={0.1}>
-                            <h3 className="text-xl md:text-2xl font-medium leading-relaxed text-foreground/90">
+                            <h3 className="text-base sm:text-lg md:text-xl md:text-2xl font-medium leading-relaxed text-foreground/90">
                                 I&apos;m Parv Modi, a MERN Stack Developer with 1.5+ years of professional experience building scalable, production-ready web applications using React.js, Node.js, Express.js, and MongoDB.
                             </h3>
                         </ScrollReveal>

@@ -146,3 +146,26 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Mobile responsive fixes */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure minimum touch target sizes on mobile */
+@media (max-width: 640px) {
+  a, button {
+    min-height: 44px;
+  }
+}
+
+/* Prevent text overflow on small screens */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
