@@ -1,21 +1,20 @@
 "use client"
 
 import { ScrollReveal } from "./scroll-reveal"
-import { Atom, Server, Database, Code2, Palette, FileCode, Box, Coffee, Blocks, Layers, Zap } from "lucide-react"
 
 const technologies = [
-    { name: "React", icon: Atom },
-    { name: "Node.js", icon: Server },
-    { name: "Express.js", icon: Blocks },
-    { name: "MongoDB", icon: Database },
-    { name: "TypeScript", icon: Code2 },
-    { name: "Tailwind CSS", icon: Palette },
-    { name: "JavaScript", icon: FileCode },
-    { name: "Redux", icon: Box },
-    { name: "MySQL", icon: Database },
-    { name: "PostgreSQL", icon: Layers },
-    { name: "Java", icon: Coffee },
-    { name: "Next.js", icon: Zap },
+    { name: "React", slug: "react", color: "#61DAFB" },
+    { name: "Node.js", slug: "nodedotjs", color: "#339933" },
+    { name: "Express.js", slug: "express", color: "#ffffff" },
+    { name: "MongoDB", slug: "mongodb", color: "#47A248" },
+    { name: "TypeScript", slug: "typescript", color: "#3178C6" },
+    { name: "Tailwind CSS", slug: "tailwindcss", color: "#06B6D4" },
+    { name: "JavaScript", slug: "javascript", color: "#F7DF1E" },
+    { name: "Redux", slug: "redux", color: "#764ABC" },
+    { name: "MySQL", slug: "mysql", color: "#4479A1" },
+    { name: "PostgreSQL", slug: "postgresql", color: "#4169E1" },
+    { name: "Java", slug: "openjdk", color: "#ED8B00" },
+    { name: "Next.js", slug: "nextdotjs", color: "#ffffff" },
 ]
 
 export function TechStack() {
@@ -46,7 +45,12 @@ export function TechStack() {
                                 {/* Inner gradient on hover */}
                                 <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                                <tech.icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 text-muted-foreground/70 group-hover:text-primary transition-all duration-500 group-hover:scale-110 relative z-10" />
+                                <img
+                                    src={`https://cdn.simpleicons.org/${tech.slug}/currentColor`}
+                                    alt={tech.name}
+                                    className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 opacity-60 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110 relative z-10"
+                                    loading="lazy"
+                                />
 
                                 <span className="text-xs md:text-sm font-semibold tracking-wide text-foreground/60 group-hover:text-foreground transition-colors duration-300 relative z-10">
                                     {tech.name}
