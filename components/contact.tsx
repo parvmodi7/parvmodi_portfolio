@@ -105,7 +105,7 @@ export function Contact() {
 
                 {/* Footer Metadata */}
                 <ScrollReveal animation="fade-up" delay={0.4}>
-                    <div className="mt-12 sm:mt-16 md:mt-24 pt-6 sm:pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-xs text-muted-foreground font-mono uppercase">
+                    <div className="mt-12 sm:mt-16 md:mt-24 pt-6 sm:pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground font-mono uppercase">
                         <p>Bhopal, Madhya Pradesh, India</p>
                         <p>&copy; {new Date().getFullYear()} Parv Modi Portfolio</p>
                         <button

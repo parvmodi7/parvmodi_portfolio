@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react"
 import { ArrowRight, Github, Linkedin, Mail, Download } from "lucide-react"
 import { DecryptedText } from "./decrypted-text"
+import { Typewriter } from "./typewriter"
 import { motion } from "framer-motion"
 
 export function Hero() {
@@ -45,14 +46,26 @@ export function Hero() {
                                 <DecryptedText text="PARV" /> <br className="hidden md:block" /> <DecryptedText text="MODI" />
                             </h1>
 
-                            <motion.p
+                            <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.6, delay: 0.5 }}
                                 className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-[600px] leading-relaxed"
                             >
-                                Full-Stack Developer crafting scalable web applications with clean architecture and modern tech.
-                            </motion.p>
+                                <span className="text-foreground font-semibold">I build </span>
+                                <Typewriter
+                                    strings={[
+                                        "scalable web applications",
+                                        "modern digital experiences",
+                                        "robust full-stack solutions",
+                                        "clean & maintainable code",
+                                        "performant user interfaces",
+                                    ]}
+                                    typeSpeed={60}
+                                    deleteSpeed={35}
+                                    pauseDuration={2200}
+                                />
+                            </motion.div>
                         </div>
 
                         <motion.div
@@ -64,7 +77,7 @@ export function Hero() {
                             <a
                                 href="/resume.pdf"
                                 download="Parv_Modi_Resume.pdf"
-                                className="relative inline-flex items-center justify-center h-10 sm:h-12 px-6 sm:px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                                className="relative inline-flex items-center justify-center h-11 sm:h-12 px-6 sm:px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                             >
                                 <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary-foreground/10 transition-transform duration-500 ease-in-out group-hover:translate-y-[10%]"></span>
                                 <span className="relative z-10 flex items-center gap-2">
@@ -75,7 +88,7 @@ export function Hero() {
 
                             <a
                                 href="#contact"
-                                className="relative inline-flex items-center justify-center h-10 sm:h-12 px-6 sm:px-8 rounded-full border border-border bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary/50 text-foreground hover:shadow-lg hover:shadow-primary/5"
+                                className="relative inline-flex items-center justify-center h-11 sm:h-12 px-6 sm:px-8 rounded-full border border-border bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary/50 text-foreground hover:shadow-lg hover:shadow-primary/5"
                             >
                                 <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary/10 transition-transform duration-700 ease-in-out group-hover:translate-y-[10%]"></span>
                                 <span className="relative z-10 flex items-center gap-2">
@@ -91,15 +104,15 @@ export function Hero() {
                             transition={{ duration: 0.6, delay: 0.9 }}
                             className="flex items-center gap-4 sm:gap-5 text-muted-foreground"
                         >
-                            <a href="https://github.com/parvmodi7" target="_blank" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
+                            <a href="https://github.com/parvmodi7" target="_blank" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted/50 hover:text-foreground transition-colors duration-300 hover:scale-110 text-muted-foreground">
                                 <Github className="h-5 w-5" />
                                 <span className="sr-only">GitHub</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/parvmodi7" target="_blank" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
+                            <a href="https://www.linkedin.com/in/parvmodi7" target="_blank" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted/50 hover:text-foreground transition-colors duration-300 hover:scale-110 text-muted-foreground">
                                 <Linkedin className="h-5 w-5" />
                                 <span className="sr-only">LinkedIn</span>
                             </a>
-                            <a href="mailto:parvmodi11@gmail.com" className="hover:text-foreground transition-colors duration-300 hover:scale-110 transform">
+                            <a href="mailto:parvmodi11@gmail.com" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted/50 hover:text-foreground transition-colors duration-300 hover:scale-110 text-muted-foreground">
                                 <Mail className="h-5 w-5" />
                                 <span className="sr-only">Email</span>
                             </a>

@@ -59,15 +59,35 @@ export function ProjectCard({ title, category, year, image, tags, href, github }
                         <span className="text-sm font-medium text-white">View Project</span>
                         <div className="flex items-center gap-2">
                             {github && (
-                                <span className="bg-white/20 backdrop-blur-sm p-2 rounded-full">
+                                <a
+                                    href={github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => { e.stopPropagation() }}
+                                    className="bg-white/20 backdrop-blur-sm p-2 rounded-full hover:bg-white/30 transition-colors"
+                                    aria-label="View source code"
+                                >
                                     <Github className="w-4 h-4 text-white" />
-                                </span>
+                                </a>
                             )}
                             <span className="bg-white/20 backdrop-blur-sm p-2 rounded-full">
                                 <ArrowUpRight className="w-4 h-4 text-white" />
                             </span>
                         </div>
                     </div>
+                    {/* Mobile: always-visible GitHub link */}
+                    {github && (
+                        <a
+                            href={github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => { e.stopPropagation() }}
+                            className="absolute top-3 right-3 bg-black/50 backdrop-blur-sm p-2 rounded-full hover:bg-black/70 transition-colors md:hidden z-10"
+                            aria-label="View source code"
+                        >
+                            <Github className="w-3.5 h-3.5 text-white" />
+                        </a>
+                    )}
                 </CardContent>
                 <CardFooter className="p-0 pt-4 gap-2 flex-wrap items-center">
                     <div className="flex flex-wrap gap-2 flex-1">

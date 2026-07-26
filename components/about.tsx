@@ -22,7 +22,7 @@ export function About() {
                     {/* Right: Content */}
                     <div className="flex flex-col gap-6 lg:max-w-2xl">
                         <ScrollReveal animation="fade-up" delay={0.1}>
-                            <h3 className="text-base sm:text-lg md:text-xl md:text-2xl font-medium leading-relaxed text-foreground/90">
+                            <h3 className="text-base sm:text-lg md:text-2xl font-medium leading-relaxed text-foreground/90">
                                 I&apos;m Parv Modi, a MERN Stack Developer with 1.5+ years of professional experience building scalable, production-ready web applications using React.js, Node.js, Express.js, and MongoDB.
                             </h3>
                         </ScrollReveal>

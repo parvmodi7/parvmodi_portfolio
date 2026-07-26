@@ -74,7 +74,7 @@ export function TechStack() {
                                     />
                                 )}
 
-                                <span className="text-xs md:text-sm font-semibold tracking-wide text-foreground/60 group-hover:text-foreground transition-colors duration-300 relative z-10">
+                                <span className="text-xs sm:text-sm md:text-sm font-semibold tracking-wide text-foreground/60 group-hover:text-foreground transition-colors duration-300 relative z-10">
                                     {tech.name}
                                 </span>
                             </div>

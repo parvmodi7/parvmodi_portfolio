@@ -54,7 +54,7 @@ export function AwwwardsEffects() {
             )}
 
             {/* 2. High-End Film Grain Overlay */}
-            <div className="pointer-events-none fixed inset-0 z-[999] h-full w-full opacity-[0.03] mix-blend-overlay">
+            <div className="pointer-events-none fixed inset-0 z-[60] h-full w-full opacity-[0.03] mix-blend-overlay">
                 <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
                     <filter id="noiseFilter">
                         <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />

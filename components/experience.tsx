@@ -7,7 +7,7 @@ const experiences = [
     {
         role: "MERN STACK DEVELOPER",
         company: "Eulogik",
-        period: "Oct 2025 - July 2026 ",
+        period: "Oct 2025 - Jul 2026",
         description: "Develop and maintain full-stack web applications using the MERN stack, design and integrate RESTful APIs, optimize performance through refactoring and code reviews, and collaborate in agile sprints with cross-functional teams.",
     },
 ]
@@ -32,8 +32,8 @@ export function Experience() {
                                 <div className="md:col-span-6">
                                     <p className="text-base leading-relaxed text-muted-foreground">{item.description}</p>
                                 </div>
-                                <div className="md:col-span-2 flex md:justify-end items-start md:items-center">
-                                    <Badge variant="outline" className="rounded-full px-3 py-1 text-xs font-mono border-border/50">
+                                <div className="md:col-span-3 flex md:justify-end items-start md:items-center">
+                                    <Badge variant="outline" className="rounded-full px-3 py-1 text-xs font-mono border-border/50 whitespace-nowrap shrink-0">
                                         [{item.period}]
                                     </Badge>
                                 </div>
