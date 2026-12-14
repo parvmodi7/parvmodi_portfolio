@@ -1,106 +1,94 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, useMotionValue, useSpring } from "framer-motion"
 
+/**
+ * Cursor-following glow + custom cursor.
+ * Everything moves via `transform` only (GPU-composited, no repaints),
+ * and mouse position lives in motion values, so React never re-renders on mousemove.
+ */
 export function AwwwardsEffects() {
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-    const [isHovering, setIsHovering] = useState(false)
-    const [hoverText, setHoverText] = useState("")
-    const [isVisible, setIsVisible] = useState(false)
+    const [enabled, setEnabled] = useState(false)
+    const [hovering, setHovering] = useState(false)
+    const [label, setLabel] = useState("")
+
+    const x = useMotionValue(-200)
+    const y = useMotionValue(-200)
+    const ringX = useSpring(x, { stiffness: 350, damping: 30, mass: 0.4 })
+    const ringY = useSpring(y, { stiffness: 350, damping: 30, mass: 0.4 })
+    const glowX = useSpring(x, { stiffness: 50, damping: 20 })
+    const glowY = useSpring(y, { stiffness: 50, damping: 20 })
 
     useEffect(() => {
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            setIsVisible(true)
+        const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        if (!fine || reduced) return
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setEnabled(true)
+        document.documentElement.classList.add("has-custom-cursor")
+
+        let lastEl: Element | null = null
+        const onMove = (e: MouseEvent) => {
+            x.set(e.clientX)
+            y.set(e.clientY)
+        }
+        const onOver = (e: MouseEvent) => {
+            const el = (e.target as HTMLElement).closest<HTMLElement>("a, button, [role='button'], [role='link'], [data-hover-text], input, textarea")
+            if (el === lastEl) return
+            lastEl = el
+            setHovering(!!el)
+            setLabel(el?.getAttribute("data-hover-text") ?? "")
         }
 
-        const updateMousePosition = (e: MouseEvent) => {
-            setMousePosition({ x: e.clientX, y: e.clientY })
-        }
-        
-        const handleMouseOver = (e: MouseEvent) => {
-            const target = e.target as HTMLElement
-            const link = target.closest('a') || target.closest('button') || target.closest('.group')
-            
-            if (link) {
-                setIsHovering(true)
-                const dataHover = link.getAttribute('data-hover-text') || (link.tagName.toLowerCase() === 'a' ? 'VIEW' : '')
-                setHoverText(dataHover)
-            } else {
-                setIsHovering(false)
-                setHoverText("")
-            }
-        }
-
-        window.addEventListener("mousemove", updateMousePosition)
-        window.addEventListener("mouseover", handleMouseOver)
-
+        window.addEventListener("mousemove", onMove, { passive: true })
+        window.addEventListener("mouseover", onOver, { passive: true })
         return () => {
-            window.removeEventListener("mousemove", updateMousePosition)
-            window.removeEventListener("mouseover", handleMouseOver)
+            document.documentElement.classList.remove("has-custom-cursor")
+            window.removeEventListener("mousemove", onMove)
+            window.removeEventListener("mouseover", onOver)
         }
-    }, [])
+    }, [x, y])
+
+    if (!enabled) return null
+
+    const ringScale = label ? 2 : hovering ? 1.5 : 1
 
     return (
         <>
-            {/* 1. Mouse Ambient Spotlight Glow */}
-            {isVisible && (
-                <div 
-                    className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300 hidden md:block"
-                    style={{
-                        background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(99, 102, 241, 0.06), transparent 80%)`
+            {/* Ambient glow: a fixed-size blurred circle moved with transform */}
+            <motion.div
+                aria-hidden
+                className="pointer-events-none fixed left-0 top-0 z-0 h-[500px] w-[500px] -ml-[250px] -mt-[250px] rounded-full opacity-[0.10] blur-[100px] will-change-transform"
+                style={{ x: glowX, y: glowY, background: "var(--primary)" }}
+            />
+
+            <motion.div
+                aria-hidden
+                className="pointer-events-none fixed left-0 top-0 z-[1000] -ml-1 -mt-1 h-2 w-2 rounded-full bg-primary will-change-transform"
+                style={{ x, y }}
+                animate={{ scale: hovering ? 0 : 1 }}
+                transition={{ duration: 0.15 }}
+            />
+            <motion.div
+                aria-hidden
+                className="pointer-events-none fixed left-0 top-0 z-[1000] -ml-[18px] -mt-[18px] h-9 w-9 will-change-transform"
+                style={{ x: ringX, y: ringY }}
+            >
+                <motion.div
+                    className="flex h-full w-full items-center justify-center rounded-full border border-foreground/30"
+                    animate={{
+                        scale: ringScale,
+                        borderColor: hovering ? "var(--primary)" : "color-mix(in oklch, var(--foreground) 30%, transparent)",
+                        backgroundColor: hovering ? "color-mix(in oklch, var(--primary) 12%, transparent)" : "color-mix(in oklch, var(--primary) 0%, transparent)",
                     }}
-                />
-            )}
-
-            {/* 2. High-End Film Grain Overlay */}
-            <div className="pointer-events-none fixed inset-0 z-[60] h-full w-full opacity-[0.03] mix-blend-overlay">
-                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="h-full w-full">
-                    <filter id="noiseFilter">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-                    </filter>
-                    <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-                </svg>
-            </div>
-
-            {/* 3. Custom Magnetic Mouse Cursor */}
-            <AnimatePresence>
-                {isVisible && (
-                    <>
-                        {/* Inner Precision Dot */}
-                        <motion.div
-                            className="pointer-events-none fixed top-0 left-0 w-2.5 h-2.5 bg-primary rounded-full z-[1000] mix-blend-difference hidden md:block"
-                            animate={{
-                                x: mousePosition.x - 5,
-                                y: mousePosition.y - 5,
-                                scale: isHovering ? 0 : 1,
-                                opacity: isHovering ? 0 : 1
-                            }}
-                            transition={{ type: "tween", ease: "backOut", duration: 0.1 }}
-                        />
-                        
-                        {/* Outer Magnetic Ring */}
-                        <motion.div
-                            className="pointer-events-none fixed top-0 left-0 w-10 h-10 border border-primary/80 rounded-full z-[1000] hidden md:flex items-center justify-center backdrop-blur-[1px]"
-                            animate={{
-                                x: mousePosition.x - 20,
-                                y: mousePosition.y - 20,
-                                scale: isHovering ? 1.8 : 1,
-                                backgroundColor: isHovering ? "rgba(99, 102, 241, 0.15)" : "rgba(255, 255, 255, 0)",
-                                borderColor: isHovering ? "rgba(99, 102, 241, 0.6)" : "rgba(150, 150, 150, 0.4)",
-                            }}
-                            transition={{ type: "spring", stiffness: 220, damping: 18, mass: 0.4 }}
-                        >
-                            {hoverText && (
-                                <span className="text-[9px] font-mono font-bold tracking-tighter text-primary uppercase animate-in fade-in">
-                                    {hoverText}
-                                </span>
-                            )}
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
+                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                >
+                    {label && (
+                        <span className="font-mono text-[6px] font-bold uppercase tracking-wider text-primary">{label}</span>
+                    )}
+                </motion.div>
+            </motion.div>
         </>
     )
 }
-

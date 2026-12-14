@@ -1,57 +1,73 @@
 "use client"
 
-import { Settings } from "lucide-react"
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { ScrambleText } from "@/components/scramble-text"
+import { Counter } from "@/components/counter"
+
+const stats = [
+    { value: 1.5, decimals: 1, suffix: "+", label: "Years in production" },
+    { value: 5, suffix: "", label: "Products shipped" },
+    { value: 15, suffix: "+", label: "Technologies used" },
+]
+
+const principles = [
+    { title: "Architecture first", body: "Reusable components, RESTful APIs and MVC patterns — code that the next developer can pick up without a walkthrough." },
+    { title: "Performance is a feature", body: "Refactoring, profiling and code reviews to keep apps fast as they grow, not just on launch day." },
+    { title: "Ship with the team", body: "Agile sprints with cross-functional teams, from requirements analysis through deployment and maintenance." },
+]
 
 export function About() {
     return (
         <section id="about" className="border-b border-border/40 py-14 sm:py-16 md:py-28">
             <div className="container mx-auto px-5 sm:px-6 md:px-8">
-                <div className="grid gap-8 sm:gap-10 md:gap-12 lg:grid-cols-2">
-                    {/* Left: Title & Visual */}
-                    <div className="flex flex-col justify-between">
-                        <ScrollReveal animation="fade-right">
-                            <div>
-                                <span className="text-xs font-mono tracking-widest text-primary/70 uppercase mb-3 block">Get to know me</span>
-                                <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter mb-6 sm:mb-8">ABOUT</h2>
-                            </div>
-                        </ScrollReveal>
-                        <Settings className="w-16 h-16 animate-spin-slow text-primary/20 hidden lg:block" style={{ animationDuration: "10s" }} />
-                    </div>
+                <div className="grid gap-10 md:gap-12 lg:grid-cols-[1fr_1.4fr]">
+                    <ScrollReveal animation="fade-right">
+                        <span className="text-xs font-mono tracking-widest text-primary/70 uppercase mb-3 block">02 — About</span>
+                        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter lg:sticky lg:top-28">
+                            <ScrambleText text="ABOUT ME" />
+                        </h2>
+                    </ScrollReveal>
 
-                    {/* Right: Content */}
-                    <div className="flex flex-col gap-6 lg:max-w-2xl">
+                    <div className="flex flex-col gap-8">
                         <ScrollReveal animation="fade-up" delay={0.1}>
-                            <h3 className="text-base sm:text-lg md:text-2xl font-medium leading-relaxed text-foreground/90">
-                                I&apos;m Parv Modi, a MERN Stack Developer with 1.5+ years of professional experience building scalable, production-ready web applications using React.js, Node.js, Express.js, and MongoDB.
-                            </h3>
+                            <p className="text-xl sm:text-2xl md:text-3xl font-medium leading-snug tracking-tight">
+                                I&apos;m Parv — a MERN stack developer with <span className="text-primary">1.5+ years</span> of professional experience building scalable, production-ready web applications with React, Node.js, Express and MongoDB.
+                            </p>
                         </ScrollReveal>
-
-                        <ScrollReveal animation="fade-up" delay={0.2}>
+                        <ScrollReveal animation="fade-up" delay={0.15}>
                             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                                I work across the full software development lifecycle, from requirements analysis to deployment and maintenance, with a strong focus on clean architecture, API design, performance optimization, and maintainable code.
+                                I work across the full lifecycle — requirements, API design, implementation, deployment and maintenance. Right now I&apos;m focused on TypeScript-first frontend architecture, secure authentication flows, and real-time features with WebSockets and WebRTC.
                             </p>
                         </ScrollReveal>
 
-                        <ScrollReveal animation="fade-up" delay={0.3}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
-                                <div className="space-y-3 p-5 rounded-xl border border-border/40 bg-card/50 hover:border-primary/20 transition-colors duration-300">
-                                    <h4 className="text-xs font-mono text-primary uppercase tracking-wider">[ Methodology ]</h4>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        Build with practical engineering standards: reusable components, RESTful APIs, MVC patterns, code reviews, and agile collaboration to deliver reliable and scalable products.
-                                    </p>
-                                </div>
-                                <div className="space-y-3 p-5 rounded-xl border border-border/40 bg-card/50 hover:border-primary/20 transition-colors duration-300">
-                                    <h4 className="text-xs font-mono text-primary uppercase tracking-wider">[ Focus ]</h4>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        Currently focused on full-stack MERN development, TypeScript-first frontend architecture, secure authentication flows, and real-time features with WebSockets/WebRTC.
-                                    </p>
-                                </div>
+                        <ScrollReveal animation="fade-up" delay={0.2}>
+                            <div className="grid grid-cols-3 border-y border-border/60 divide-x divide-border/60">
+                                {stats.map((s) => (
+                                    <div key={s.label} className="py-6 px-3 sm:px-6 first:pl-0">
+                                        <p className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter">
+                                            <Counter to={s.value} decimals={s.decimals} suffix={s.suffix} />
+                                        </p>
+                                        <p className="mt-1 font-mono text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground">{s.label}</p>
+                                    </div>
+                                ))}
                             </div>
                         </ScrollReveal>
+
+                        <div className="divide-y divide-border/60">
+                            {principles.map((p, i) => (
+                                <ScrollReveal key={p.title} animation="fade-up" delay={0.05 * i}>
+                                    <div className="group grid grid-cols-[3rem_1fr] gap-2 py-5">
+                                        <span className="font-mono text-xs text-primary pt-1">/{String(i + 1).padStart(2, "0")}</span>
+                                        <div>
+                                            <h3 className="font-semibold text-lg transition-transform duration-300 group-hover:translate-x-1">{p.title}</h3>
+                                            <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{p.body}</p>
+                                        </div>
+                                    </div>
+                                </ScrollReveal>
+                            ))}
+                        </div>
                     </div>
                 </div>
-                <Settings className="w-12 h-12 animate-spin-slow text-primary/20 lg:hidden mt-12" style={{ animationDuration: "10s" }} />
             </div>
         </section>
     )

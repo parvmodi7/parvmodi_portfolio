@@ -20,9 +20,9 @@ export function DecryptedText({
     as: Component = "span"
 }: DecryptedTextProps) {
     // Start with all characters randomized
-    const [displayText, setDisplayText] = useState(() => 
-        text.split("").map(c => c === " " ? " " : characters[Math.floor(Math.random() * characters.length)]).join("")
-    )
+    // Deterministic first render (server == client) to avoid hydration mismatch;
+    // scrambling starts in the effect below.
+    const [displayText, setDisplayText] = useState(text)
 
     useEffect(() => {
         let iteration = 0
@@ -30,7 +30,7 @@ export function DecryptedText({
 
         const startDecryption = () => {
             interval = setInterval(() => {
-                setDisplayText((_) => {
+                setDisplayText(() => {
                     return text
                         .split("")
                         .map((char, index) => {

@@ -2,6 +2,7 @@
 
 import { ScrollReveal } from "./scroll-reveal"
 import Image from "next/image"
+import { ScrambleText } from "./scramble-text"
 
 const technologies = [
     { name: "React", slug: "react", color: "#61DAFB" },
@@ -26,10 +27,10 @@ export function TechStack() {
             <div className="container mx-auto px-5 sm:px-6 md:px-8">
                 <div className="flex flex-col items-center justify-center mb-16 md:mb-20 text-center">
                     <ScrollReveal animation="fade-up">
-                        <span className="text-xs font-mono tracking-widest text-primary/70 uppercase mb-4 block">Tech Arsenal</span>
-                        <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4">Technologies</h2>
+                        <span className="text-xs font-mono tracking-widest text-primary/70 uppercase mb-4 block">Toolbox</span>
+                        <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4"><ScrambleText text="TECH STACK" /></h2>
                         <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-[500px] mx-auto leading-relaxed">
-                            The tools and frameworks I use to craft exceptional digital experiences.
+                            What I reach for day to day — across the frontend, the API layer and the database.
                         </p>
                     </ScrollReveal>
                 </div>
@@ -41,7 +42,7 @@ export function TechStack() {
                             delay={index * 0.04}
                             animation="fade-up"
                         >
-                            <div className="group relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 h-24 sm:h-28 md:h-36 rounded-xl border border-border/40 bg-card/30 backdrop-blur-sm overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_8px_30px_-12px_rgba(59,130,246,0.12)] dark:hover:shadow-[0_8px_30px_-12px_rgba(99,102,241,0.15)]">
+                            <div className="group relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 h-24 sm:h-28 md:h-36 rounded-xl border border-border/40 bg-card/30 overflow-hidden transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 glow-border">
                                 <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                                 {tech.darkColor ? (
@@ -52,7 +53,7 @@ export function TechStack() {
                                             width={36}
                                             height={36}
                                             unoptimized
-                                            className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 transition-all duration-500 group-hover:scale-110 relative z-10 block dark:hidden"
+                                            className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 transition-transform duration-500 group-hover:scale-110 relative z-10 block dark:hidden"
                                         />
                                         <Image
                                             src={tech.local || `https://cdn.simpleicons.org/${tech.slug}/${tech.darkColor.replace('#', '')}`}
@@ -60,7 +61,7 @@ export function TechStack() {
                                             width={36}
                                             height={36}
                                             unoptimized
-                                            className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 transition-all duration-500 group-hover:scale-110 relative z-10 hidden dark:block"
+                                            className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 transition-transform duration-500 group-hover:scale-110 relative z-10 hidden dark:block"
                                         />
                                     </>
                                 ) : (
@@ -70,7 +71,7 @@ export function TechStack() {
                                         width={36}
                                         height={36}
                                         unoptimized
-                                        className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 transition-all duration-500 group-hover:scale-110 relative z-10"
+                                        className="w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 md:mb-4 transition-transform duration-500 group-hover:scale-110 relative z-10"
                                     />
                                 )}
 

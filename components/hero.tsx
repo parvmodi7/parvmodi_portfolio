@@ -1,194 +1,228 @@
 "use client"
 
-import { useState, useCallback } from "react"
-import { ArrowRight, Github, Linkedin, Mail, Download } from "lucide-react"
+import { useState, useCallback, useRef } from "react"
+import { ArrowRight, Github, Linkedin, Mail, Download, Command } from "lucide-react"
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion"
 import { DecryptedText } from "./decrypted-text"
 import { Typewriter } from "./typewriter"
-import { motion } from "framer-motion"
+import { ParticleField } from "./particle-field"
+import { Magnetic } from "./magnetic"
+import { openCommandPalette } from "./command-palette"
+import { profile } from "@/lib/data"
 
 export function Hero() {
     const [isFlipped, setIsFlipped] = useState(false)
+    const ref = useRef<HTMLElement>(null)
+    const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
+    const contentY = useTransform(scrollYProgress, [0, 1], [0, 120])
+    const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
-    const handleTap = useCallback(() => {
-        setIsFlipped((prev) => !prev)
-    }, [])
+    // subtle 3D tilt for the portrait
+    const rx = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 })
+    const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 15 })
+    const onTilt = (e: React.MouseEvent<HTMLDivElement>) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 14)
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 14)
+    }
+    const resetTilt = () => { rx.set(0); ry.set(0) }
+
+    const handleTap = useCallback(() => setIsFlipped((p) => !p), [])
 
     return (
-        <section className="min-h-[90vh] min-h-[svh] flex items-center justify-center bg-background relative overflow-hidden">
-            {/* Refined gradient background */}
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-background to-background -z-10" />
-            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-primary/[0.03] via-transparent to-transparent -z-10" />
+        <section ref={ref} className="min-h-[calc(100svh-4rem)] flex flex-col justify-center bg-background relative overflow-hidden">
+            {/* Background layers */}
+            <div className="absolute inset-0 bg-dot-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] -z-10" />
+            <ParticleField className="absolute inset-0 h-full w-full -z-10 opacity-60 hidden md:block" />
+            <div className="absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-primary/[0.07] blur-[120px] -z-10" />
 
-            {/* Subtle grid pattern */}
-            <div className="absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.15] -z-10" />
+            <motion.div style={{ y: contentY, opacity: contentOpacity }} className="w-full max-w-6xl px-5 sm:px-6 md:px-8 mx-auto pt-8 pb-24">
+                <div className="grid lg:grid-cols-[1fr_360px] gap-10 lg:gap-14 items-center">
+                    <div className="flex flex-col space-y-7 sm:space-y-8 lg:order-1 order-2">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.1 }}
+                            className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground"
+                        >
+                            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-primary">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+                                </span>
+                                Open to opportunities
+                            </span>
+                            
+                        </motion.div>
 
-            <div className="container px-5 sm:px-6 md:px-8 mx-auto">
-                <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-0 items-center">
-
-                    <div className="flex flex-col space-y-6 sm:space-y-8 lg:order-1 order-2 lg:pr-16 lg:border-r lg:border-border/50">
-                        <div className="space-y-4 sm:space-y-5">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.1 }}
-                                className="flex items-center gap-2"
+                        <div>
+                            <motion.p
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.2 }}
+                                className="font-mono text-sm text-primary mb-3"
                             >
-                                <span className="relative flex h-2.5 w-2.5">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                                {"// hello world, I'm"}
+                            </motion.p>
+                            <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-black tracking-tighter text-foreground leading-[0.88]">
+                                <DecryptedText text="PARV" className="block" />
+                                <span className="block">
+                                    <DecryptedText text="MODI" className="text-primary" />
+                                    <span className="text-primary">.</span>
                                 </span>
-                                <span className="text-xs font-mono tracking-wider text-muted-foreground uppercase">
-                                    Available for work
-                                </span>
-                            </motion.div>
-
-                            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground leading-[1.05]">
-                                <DecryptedText text="PARV" /> <br className="hidden md:block" /> <DecryptedText text="MODI" />
                             </h1>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.5 }}
-                                className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-[600px] leading-relaxed"
-                            >
-                                <span className="text-foreground font-semibold">I build </span>
-                                <Typewriter
-                                    strings={[
-                                        "scalable web applications",
-                                        "modern digital experiences",
-                                        "robust full-stack solutions",
-                                        "clean & maintainable code",
-                                        "performant user interfaces",
-                                    ]}
-                                    typeSpeed={60}
-                                    deleteSpeed={35}
-                                    pauseDuration={2200}
-                                />
-                            </motion.div>
                         </div>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.5 }}
+                            className="space-y-3 max-w-[560px]"
+                        >
+                            <p className="text-lg sm:text-xl text-foreground font-medium">
+                                Full-stack MERN developer. I build{" "}
+                                <Typewriter
+                                    className="text-primary"
+                                    strings={["production web apps.", "REST APIs that scale.", "real-time dashboards.", "TypeScript-first UIs."]}
+                                    typeSpeed={55}
+                                    deleteSpeed={30}
+                                    pauseDuration={2000}
+                                />
+                            </p>
+                            <p className="text-muted-foreground leading-relaxed">
+                                {profile.experience} shipping React, Node.js and MongoDB products — from schema design and auth to the pixel-level details of the interface.
+                            </p>
+                        </motion.div>
 
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.7 }}
-                            className="flex flex-wrap gap-3 sm:gap-4"
+                            className="flex flex-wrap items-center gap-3 sm:gap-4"
                         >
-                            <a
-                                href="/resume.pdf"
-                                download="Parv_Modi_Resume.pdf"
-                                className="relative inline-flex items-center justify-center h-11 sm:h-12 px-6 sm:px-8 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                            >
-                                <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary-foreground/10 transition-transform duration-500 ease-in-out group-hover:translate-y-[10%]"></span>
-                                <span className="relative z-10 flex items-center gap-2">
-                                    <Download className="h-4 w-4" />
-                                    Resume
-                                </span>
-                            </a>
-
-                            <a
-                                href="#contact"
-                                className="relative inline-flex items-center justify-center h-11 sm:h-12 px-6 sm:px-8 rounded-full border border-border bg-background font-medium overflow-hidden group transition-all duration-300 hover:scale-105 hover:border-primary/50 text-foreground hover:shadow-lg hover:shadow-primary/5"
-                            >
-                                <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary/10 transition-transform duration-700 ease-in-out group-hover:translate-y-[10%]"></span>
-                                <span className="relative z-10 flex items-center gap-2">
-                                    Contact Me
-                                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                </span>
-                            </a>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.9 }}
-                            className="flex items-center gap-4 sm:gap-5 text-muted-foreground"
-                        >
-                            <a href="https://github.com/parvmodi7" target="_blank" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted/50 hover:text-foreground transition-colors duration-300 hover:scale-110 text-muted-foreground">
-                                <Github className="h-5 w-5" />
-                                <span className="sr-only">GitHub</span>
-                            </a>
-                            <a href="https://www.linkedin.com/in/parvmodi7" target="_blank" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted/50 hover:text-foreground transition-colors duration-300 hover:scale-110 text-muted-foreground">
-                                <Linkedin className="h-5 w-5" />
-                                <span className="sr-only">LinkedIn</span>
-                            </a>
-                            <a href="mailto:parvmodi11@gmail.com" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted/50 hover:text-foreground transition-colors duration-300 hover:scale-110 text-muted-foreground">
-                                <Mail className="h-5 w-5" />
-                                <span className="sr-only">Email</span>
-                            </a>
+                            <Magnetic>
+                                <a
+                                    href="#work"
+                                    data-hover-text="GO"
+                                    className="relative inline-flex items-center justify-center h-12 px-7 rounded-full bg-primary text-primary-foreground font-medium overflow-hidden group shadow-lg shadow-primary/20"
+                                >
+                                    <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                                    <span className="relative flex items-center gap-2">
+                                        View my work
+                                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                                    </span>
+                                </a>
+                            </Magnetic>
+                            <Magnetic>
+                                <a
+                                    href={profile.resume}
+                                    download="Parv_Modi_Resume.pdf"
+                                    data-hover-text="PDF"
+                                    className="relative inline-flex items-center justify-center h-12 px-7 rounded-full border border-border bg-background font-medium overflow-hidden group hover:border-primary/50"
+                                >
+                                    <span className="absolute left-1/2 bottom-0 w-[200%] aspect-square -translate-x-1/2 translate-y-full rounded-full bg-primary/10 transition-transform duration-700 ease-out group-hover:translate-y-[10%]" />
+                                    <span className="relative flex items-center gap-2">
+                                        <Download className="h-4 w-4" />
+                                        Resume
+                                    </span>
+                                </a>
+                            </Magnetic>
+                            <div className="flex items-center gap-1 text-muted-foreground ml-1">
+                                {[
+                                    { href: profile.github, icon: Github, label: "GitHub" },
+                                    { href: profile.linkedin, icon: Linkedin, label: "LinkedIn" },
+                                    { href: `mailto:${profile.email}`, icon: Mail, label: "Email" },
+                                ].map(({ href, icon: Icon, label }) => (
+                                    <Magnetic key={label} strength={0.4}>
+                                        <a href={href} target="_blank" rel="noreferrer" className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-muted hover:text-foreground transition-colors">
+                                            <Icon className="h-5 w-5" />
+                                            <span className="sr-only">{label}</span>
+                                        </a>
+                                    </Magnetic>
+                                ))}
+                            </div>
                         </motion.div>
                     </div>
 
-                    {/* Image Section */}
+                    {/* Portrait */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, delay: 0.3 }}
-                        className="lg:order-2 order-1 flex justify-center lg:justify-end relative lg:pl-16"
+                        transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="lg:order-2 order-1 flex justify-center"
                     >
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-primary/[0.06] blur-[80px] -z-10" />
+                        <div className="relative w-[260px] h-[320px] sm:w-[300px] sm:h-[370px] lg:w-[340px] lg:h-[420px] [perspective:1000px]" onMouseMove={onTilt} onMouseLeave={resetTilt}>
+                            <motion.div style={{ rotateX: rx, rotateY: ry }} className="w-full h-full [transform-style:preserve-3d] group">
+                                <div
+                                    className={`w-full h-full relative transition-transform duration-700 [transform-style:preserve-3d] ${isFlipped ? "[transform:rotateY(180deg)]" : "md:group-hover:[transform:rotateY(180deg)]"}`}
+                                    onClick={handleTap}
+                                    role="button"
+                                    tabIndex={0}
+                                    data-hover-text="FLIP"
+                                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleTap() }}
+                                    aria-label="Flip card to see more info"
+                                >
+                                    {/* Front */}
+                                    <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src="/parv.png" alt="Parv Modi" className="w-full h-full object-cover" />
+                                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 flex items-end justify-between font-mono text-[10px] sm:text-xs text-white/80">
+                                            <span>parv.png</span>
+                                            <span>{"<Developer />"}</span>
+                                        </div>
+                                    </div>
+                                    {/* Back — a code card */}
+                                    <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl border border-border/60 bg-card shadow-2xl overflow-hidden flex flex-col">
+                                        <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border/60 bg-muted/40">
+                                            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                                            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                                            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                                            <span className="ml-2 font-mono text-[10px] text-muted-foreground">parv.ts</span>
+                                        </div>
+                                        <pre className="flex-1 p-4 sm:p-5 font-mono text-[10px] sm:text-xs md:text-sm leading-relaxed text-left overflow-hidden">
+<span className="text-purple-500 dark:text-purple-400">const</span> <span className="text-sky-600 dark:text-sky-400">parv</span> = {"{"}
+{"\n"}  role: <span className="text-amber-600 dark:text-amber-300">&quot;Full-Stack Dev&quot;</span>,
+{"\n"}  stack: [<span className="text-amber-600 dark:text-amber-300">&quot;Mongo&quot;</span>, <span className="text-amber-600 dark:text-amber-300">&quot;Express&quot;</span>,
+{"\n"}          <span className="text-amber-600 dark:text-amber-300">&quot;React&quot;</span>, <span className="text-amber-600 dark:text-amber-300">&quot;Node&quot;</span>],
+{"\n"}  loves: <span className="text-amber-600 dark:text-amber-300">&quot;TypeScript&quot;</span>,
+{"\n"}  based: <span className="text-amber-600 dark:text-amber-300">&quot;Bhopal, IN&quot;</span>,
+{"\n"}  hireable: <span className="text-primary">true</span>,
+{"\n"}{"}"}
+{"\n\n"}<span className="text-muted-foreground">{"// let's build something"}</span>
+                                        </pre>
+                                    </div>
+                                </div>
+                            </motion.div>
 
-                        <div className="relative w-[240px] h-[240px] sm:w-[300px] sm:h-[300px] md:w-[420px] md:h-[420px] group [perspective:1000px]">
-                            {/* Flip container — hover on desktop, tap on mobile */}
-                            <div
-                                className={`w-full h-full relative transition-all duration-700 [transform-style:preserve-3d] ${
-                                    isFlipped
-                                        ? "[transform:rotateY(180deg)]"
-                                        : "group-hover:[transform:rotateY(180deg)]"
-                                }`}
-                                onClick={handleTap}
-                                role="button"
-                                tabIndex={0}
-                                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleTap() }}
-                                aria-label="Flip card to see more info"
-                            >
-                                {/* Front Side */}
-                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl overflow-hidden cursor-pointer">
-                                    <img
-                                        src="parv.png"
-                                        alt="Parv Modi"
-                                        className="w-full h-full object-cover shadow-2xl border border-border/30"
-                                    />
-                                    {/* Desktop: Hover me */}
-                                    <div className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none md:flex hidden">
-                                        <span className="text-xs font-mono tracking-wider text-white/80 bg-black/40 backdrop-blur-sm px-4 py-1.5 rounded-full">
-                                            Hover me
-                                        </span>
-                                    </div>
-                                    {/* Mobile: Tap me */}
-                                    <div className="absolute inset-0 flex items-end justify-center pb-6 md:hidden pointer-events-none">
-                                        <span className={`text-xs font-mono tracking-wider text-white/80 bg-black/40 backdrop-blur-sm px-4 py-1.5 rounded-full transition-opacity duration-300 ${isFlipped ? "opacity-0" : "opacity-100"}`}>
-                                            Tap me
-                                        </span>
-                                    </div>
-                                </div>
-                                {/* Back Side */}
-                                <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl [transform:rotateY(180deg)] bg-card border border-border/30 shadow-2xl flex flex-col items-center justify-center p-5 sm:p-6 md:p-8 text-center text-card-foreground cursor-pointer">
-                                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black mb-2 sm:mb-3 tracking-tight">Parv Modi</h3>
-                                    <p className="text-xs sm:text-sm md:text-base text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
-                                        Full-Stack Developer turning ideas into elegant, interactive digital experiences.
-                                    </p>
-                                    <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
-                                        {["React", "Next.js", "TypeScript", "Tailwind"].map((tag) => (
-                                            <span key={tag} className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-primary/10 text-primary text-[10px] sm:text-xs font-medium rounded-full border border-primary/20">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    {/* Mobile: Tap back hint */}
-                                    <span className="mt-6 text-xs font-mono tracking-wider text-muted-foreground md:hidden">
-                                        Tap to flip back
-                                    </span>
-                                </div>
+                            <div className="absolute -bottom-5 -left-6 sm:-left-10 bg-card border border-border/60 p-3 sm:p-4 rounded-xl shadow-xl hidden md:block [transform:translateZ(40px)]">
+                                <p className="font-bold text-lg tabular-nums">1.5+ yrs</p>
+                                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Production experience</p>
                             </div>
-                            {/* Floating Card */}
-                            <div className="absolute -bottom-2 -left-4 sm:-left-8 bg-card border border-border/50 text-card-foreground p-3 sm:p-4 rounded-xl shadow-xl hidden md:block animate-in fade-in slide-in-from-bottom-10 duration-1000 z-10 transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-2xl">
-                                <p className="font-bold text-base sm:text-lg">1+ Years</p>
-                                <p className="text-sm text-muted-foreground">Experience</p>
+                            <div className="absolute -top-4 -right-4 sm:-right-8 bg-card border border-border/60 px-3 py-2 rounded-xl shadow-xl hidden md:flex items-center gap-2 font-mono text-xs">
+                                <span className="h-2 w-2 rounded-full bg-primary" />5 shipped projects
                             </div>
                         </div>
                     </motion.div>
                 </div>
+            </motion.div>
+
+            {/* Bottom bar */}
+            <div className="absolute bottom-6 inset-x-0 max-w-6xl mx-auto px-5 sm:px-6 md:px-8 flex items-center justify-between font-mono text-[10px] sm:text-xs text-muted-foreground">
+                <button onClick={openCommandPalette} data-hover-text="⌘K" className="hidden sm:inline-flex items-center gap-2 hover:text-foreground transition-colors">
+                    Press
+                    <kbd className="inline-flex items-center gap-0.5 rounded border border-border bg-muted/50 px-1.5 py-0.5"><Command className="h-3 w-3" />K</kbd>
+                    to navigate
+                </button>
+                <a href="#work" className="inline-flex items-center gap-3 hover:text-foreground transition-colors mx-auto sm:mx-0">
+                    Scroll
+                    <span className="relative h-8 w-[1px] overflow-hidden bg-border">
+                        <motion.span
+                            className="absolute left-0 top-0 h-1/2 w-full bg-primary"
+                            animate={{ y: ["-100%", "200%"] }}
+                            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                    </span>
+                </a>
             </div>
         </section>
     )

@@ -4,6 +4,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AwwwardsEffects } from "@/components/awwwards-effects";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { Loader } from "@/components/loader";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { CommandPalette } from "@/components/command-palette";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +19,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Parv Modi - Portfolio",
-  description: "Creative Full-Stack MERN Developer",
+  title: "Parv Modi — Full-Stack MERN Developer",
+  description: "Parv Modi is a full-stack MERN developer in Bhopal, India, building production web apps with React, Next.js, Node.js and MongoDB.",
+  openGraph: {
+    title: "Parv Modi — Full-Stack MERN Developer",
+    description: "Projects, experience and live GitHub activity.",
+    images: ["/parv.png"],
+  },
 };
 
 export const viewport: Viewport = {
@@ -32,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -43,7 +51,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SmoothScroll>
+            <Loader />
+            <ScrollProgress />
             <AwwwardsEffects />
+            <CommandPalette />
             {children}
           </SmoothScroll>
         </ThemeProvider>
